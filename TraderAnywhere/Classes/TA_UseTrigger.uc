@@ -4,6 +4,8 @@ class TA_UseTrigger extends KFTraderTrigger;
 var KFPlayerController OwnerController;
 var repnotify Pawn TrackedPawn;
 var bool bLastTraderPhase;
+var bool bRemoteTouchMissing;
+var float NextTouchRepairTime;
 
 replication
 {
@@ -42,6 +44,8 @@ simulated function bool IsTraderPhase()
 simulated function FollowPawn()
 {
     local bool bTrading;
+    local bool bMoved;
+    local bool bTouching;
 
     if (TrackedPawn == None)
     {
@@ -56,19 +60,78 @@ simulated function FollowPawn()
         return;
     }
 
-    // На клиенте триггер также должен находиться около своего игрока:
-    // KFPlayerInput ищет торговца локально для удержания E.
-    SetLocation(TrackedPawn.Location);
+    // Native use lookup depends on Pawn.TouchingActors, not just distance.
+    bMoved = SetLocation(TrackedPawn.Location);
+    bTrading = IsTraderPhase();
 
-    if (Role == ROLE_Authority)
+    if (bTrading)
     {
-        bTrading = IsTraderPhase();
-        if (bTrading != bLastTraderPhase)
+        bTouching = HasPawnContact();
+        if (!bTouching)
         {
-            bLastTraderPhase = bTrading;
+            if (!bRemoteTouchMissing)
+            {
+                `Log("TraderAnywhere: remote contact lost" @ Role @ TrackedPawn
+                    @ "collision" @ bCollideActors @ "move" @ bMoved
+                    @ "distance" @ VSize(Location - TrackedPawn.Location));
+                bRemoteTouchMissing = true;
+            }
+
+            // Rebuild the native overlap only when contact is missing.
+            // Limit unsuccessful retries to once per second.
+            if (WorldInfo.TimeSeconds >= NextTouchRepairTime)
+            {
+                NextTouchRepairTime = WorldInfo.TimeSeconds + 1.0;
+                SetCollision(false, false);
+                SetLocation(TrackedPawn.Location);
+                SetCollision(true, false);
+                bTouching = HasPawnContact();
+            }
+        }
+
+        if (bTouching && bRemoteTouchMissing)
+        {
+            bRemoteTouchMissing = false;
+            `Log("TraderAnywhere: remote contact restored" @ Role @ TrackedPawn);
+            if (Role == ROLE_Authority)
+            {
+                class'KFPlayerController'.static.UpdateInteractionMessages(TrackedPawn);
+            }
+        }
+    }
+    else
+    {
+        bRemoteTouchMissing = false;
+        NextTouchRepairTime = 0.0;
+    }
+
+    if (bTrading != bLastTraderPhase)
+    {
+        bLastTraderPhase = bTrading;
+        `Log("TraderAnywhere: remote phase" @ Role @ TrackedPawn @ bTrading);
+        if (Role == ROLE_Authority)
+        {
             class'KFPlayerController'.static.UpdateInteractionMessages(TrackedPawn);
         }
     }
+}
+
+simulated function bool HasPawnContact()
+{
+    local TA_UseTrigger OtherTrigger;
+
+    if (TrackedPawn != None)
+    {
+        foreach TrackedPawn.TouchingActors(class'TA_UseTrigger', OtherTrigger)
+        {
+            if (OtherTrigger == Self)
+            {
+                return true;
+            }
+        }
+    }
+
+    return false;
 }
 
 simulated function bool GetIsUsable(Pawn User)
