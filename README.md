@@ -20,7 +20,7 @@ You can also approach any enabled trader pod and interact with it normally. The 
 
 ## 📦 Installation
 
-[Steam Workshop]( https://steamcommunity.com/sharedfiles/filedetails/?id=3845509709) (item ID: `3845509709`). Subscribing downloads the Workshop content, but does not by itself enable the mutator on a dedicated server. The Windows ZIP installer below is the tested installation method.
+[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3845509709) (item ID: `3845509709`). Subscribing downloads the Workshop content, but does not by itself enable the mutator on a dedicated server. The Windows ZIP installer below is the tested installation method.
 
 These instructions are for a **Windows KF2 dedicated server that is already installed**. You do not need programming knowledge, the KF2 SDK, or any `.ini` configuration changes.
 
@@ -51,7 +51,7 @@ The location and launcher filename may differ. If the server is not running, ope
 ### 2. Install the mod
 
 1. Stop your server. If several servers share the same installation folder, stop all of them first.
-2. Download **[TraderAnywhere-0.1.0.zip](https://github.com/thereisnouser/kf2-trader-anywhere/releases/download/v0.1.0/TraderAnywhere-0.1.0.zip)** from GitHub. Do not download `Source code (zip)`.
+2. Download the `TraderAnywhere-<version>.zip` asset from [the latest release](https://github.com/thereisnouser/kf2-trader-anywhere/releases/latest) from GitHub. Do not download `Source code (zip)`.
 3. Right-click the downloaded ZIP, choose **Extract All**, then open the extracted folder.
 4. Double-click **install.cmd**. Paste your server folder path from step 1 and press Enter.
 
@@ -118,7 +118,7 @@ If your server uses a hosting panel or a server manager, use its startup argumen
 
 Join your server, finish the first wave, then press **E** during trader time without standing next to a trader. The standard shop should open.
 
-If it does not, check that `TraderAnywhere.u` exists in your server's `KFGame\BrewedPC` folder and look for `TraderAnywhere: v0.1.0 runtime initialized` in the latest log under `KFGame\Logs`. Your server's existing mod distribution setup must allow connecting clients to receive the package.
+If it does not, check that `TraderAnywhere.u` exists in your server's `KFGame\BrewedPC` folder and look for `TraderAnywhere: v0.1.1 runtime initialized` in the latest log under `KFGame\Logs`. Your server's existing mod distribution setup must allow connecting clients to receive the package.
 
 ### Uninstall
 
@@ -156,17 +156,17 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\package.ps1 `
   -SdkDir '<Killing Floor 2 SDK directory>'
 ```
 
-The script produces `dist/TraderAnywhere-0.1.0.zip` containing `TraderAnywhere.u`, `install.cmd`, `install.ps1`, and `LICENSE`, and checks that the archived package matches the compiled binary. Omit `-SdkDir` to package an existing build.
+The script produces `dist/TraderAnywhere-0.1.1.zip` containing `TraderAnywhere.u`, `install.cmd`, `install.ps1`, and `LICENSE`, and checks that the archived package matches the compiled binary. Omit `-SdkDir` to package an existing build.
 
 ### Steam Workshop (maintainers)
 
-Use the existing brewed package from the release build. With Steam and the KF2 SDK installed, prepare a clean Workshop upload without publishing:
+Build the release package first, then prepare a clean update for the existing Workshop item:
 
 ```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\publish-workshop.ps1 -SdkDir '<Killing Floor 2 SDK directory>'
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\publish-workshop.ps1
 ```
 
-The script stages only this mod, its license, preview and upload metadata under `dist/`. The first publication succeeded for [Workshop item 3845509709](https://steamcommunity.com/sharedfiles/filedetails/?id=3845509709). The `-Upload` option is now blocked to prevent accidental duplicate items. Updating the existing Workshop item is not yet supported by this script. Do not remove the guard or repeat first publication.
+The script stages the package and license in a new directory under `dist/` and generates a SteamCMD VDF with the fixed app ID 232090 and published item ID 3845509709. It does not upload anything. The original creation mode is blocked. In an interactive SteamCMD session signed into the item's owner account, use `workshop_build_item "<generated VDF path>"`. Verify that Steam reports an update of the same item ID, then compare the downloaded binary's SHA256 with the release binary. SteamCMD support for updating this particular KF2 item must be verified before relying on this method. Do not create a new item if the update fails. The VDF deliberately leaves the title, description, preview and visibility unchanged.
 
 ### Local testing
 
@@ -182,7 +182,7 @@ Finish a wave, check all trader pods, test the interaction key and hold-to-auto-
 
 The mutator uses a server-side controller, replicated trader phase state, and per-player interaction triggers to make the standard trader UI available during trader time. It does not directly modify weapon damage, prices, or XP.
 
-The 0.1.0 gameplay package was built and tested locally and on a dedicated server. The basic server launcher is separate from the gameplay package.
+The remote contact recovery change was built and tested on a dedicated server before the 0.1.1 version bump. The basic server launcher is separate from the gameplay package.
 
 ## 📄 License
 

@@ -24,7 +24,7 @@ foreach ($file in $files) {
     }
 }
 
-$zip = Join-Path $dist 'TraderAnywhere-0.1.0.zip'
+$zip = Join-Path $dist 'TraderAnywhere-0.1.1.zip'
 $temporary = Join-Path $dist ('TraderAnywhere-' + [guid]::NewGuid().ToString('N') + '.zip')
 try {
     Compress-Archive -LiteralPath $files -DestinationPath $temporary

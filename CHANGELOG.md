@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.1.1
+
+### Fixed
+- Recover lost personal trader trigger contacts during the trader phase on the server and client.
+- Restore the native interaction prompt after recovering contact and limit unsuccessful repair attempts to once per second.
+
+### Changed
+- Add diagnostic logging for contact loss, recovery, and trader phase transitions.
+- Prepare an explicit-ID SteamCMD update manifest for the existing Workshop item; first publication remains disabled.
+
 ## 0.1.0
 
 ### Added

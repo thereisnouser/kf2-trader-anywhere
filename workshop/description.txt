@@ -15,7 +15,7 @@ For Windows dedicated servers, use the ready-to-use ZIP and beginner-friendly in
 
 Mutator: TraderAnywhere.TA_Mutator
 
-[url=https://github.com/thereisnouser/kf2-trader-anywhere/releases/tag/v0.1.0]Download v0.1.0[/url]
+[url=https://github.com/thereisnouser/kf2-trader-anywhere/releases/latest]Download latest release[/url]
 [url=https://github.com/thereisnouser/kf2-trader-anywhere#-installation]Installation guide[/url]
 
 [h1]Compatibility[/h1]

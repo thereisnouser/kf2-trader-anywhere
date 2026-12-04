@@ -35,7 +35,7 @@ public event PostBeginPlay()
 
     SetTimer(0.25, true, nameof(UpdateTraderState));
     UpdateTraderState();
-    `Log("TraderAnywhere: v0.1.0 runtime initialized");
+    `Log("TraderAnywhere: v0.1.1 runtime initialized");
 }
 
 function UpdateTraderState()
