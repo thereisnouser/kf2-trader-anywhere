@@ -166,7 +166,7 @@ Build the release package first, then prepare a clean update for the existing Wo
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\publish-workshop.ps1
 ```
 
-The script stages the package and license in a new directory under `dist/` and generates a SteamCMD VDF with the fixed app ID 232090 and published item ID 3845509709. It does not upload anything. The original creation mode is blocked. In an interactive SteamCMD session signed into the item's owner account, use `workshop_build_item "<generated VDF path>"`. Verify that Steam reports an update of the same item ID, then compare the downloaded binary's SHA256 with the release binary. SteamCMD support for updating this particular KF2 item must be verified before relying on this method. Do not create a new item if the update fails. The VDF deliberately leaves the title, description, preview and visibility unchanged.
+The script stages the package and license in a new directory under `dist/` and generates a SteamCMD VDF with the fixed app ID 232090 and published item ID 3845509709. It does not upload anything. The original creation mode is blocked. In an interactive SteamCMD session signed into the item's owner account, use `workshop_build_item "<generated VDF path>"`. Verify that Steam reports an update of the same item ID, then compare the downloaded binary's SHA256 with the release binary. The SteamCMD update workflow was successfully used for v0.1.1. Do not create a new item if the update fails. The VDF deliberately leaves the title, description, preview and visibility unchanged.
 
 ### Local testing
 
